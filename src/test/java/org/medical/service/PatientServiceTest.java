@@ -3,10 +3,12 @@ package org.medical.service;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.security.TestSecurity;
 import jakarta.inject.Inject;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.medical.dto.RegisterPatientDTO;
 import org.medical.error.ApiException;
 import org.medical.model.Patient;
+import org.medical.support.TestData;
 
 import java.time.LocalDate;
 
@@ -17,6 +19,14 @@ class PatientServiceTest {
 
     @Inject
     PatientService patientService;
+
+    @Inject
+    TestData testData;
+
+    @BeforeEach
+    void ensureSeedData() {
+        testData.ensureDataset();
+    }
 
     @Test
     @TestSecurity(user = "11111111111", roles = {"doctor"})
@@ -57,4 +67,3 @@ class PatientServiceTest {
         assertEquals(409, ex.status);
     }
 }
-

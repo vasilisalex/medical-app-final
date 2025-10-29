@@ -31,41 +31,65 @@ public class TestData {
      */
     @Transactional
     public void ensureDataset() {
-        Doctor owner = Doctor.find("amka", DOCTOR_OWNER_AMKA).firstResult();
-        if (owner == null) {
-            owner = new Doctor();
-            owner.amka = DOCTOR_OWNER_AMKA;
-            owner.firstName = "Γιάννης";
-            owner.lastName = "Παπαδόπουλος";
-            owner.email = DOCTOR_OWNER_EMAIL;
-            owner.passwordHash = BcryptUtil.bcryptHash(DOCTOR_OWNER_PASSWORD);
-            owner.specialty = "Καρδιολογία";
-            owner.licenseNumber = "ΑΤΤ-123456";
-            owner.medicalAssociation = "Ιατρικός Σύλλογος Αθηνών";
-            owner.phone = "2104512367";
-            owner.officeStreet = "Αγίου Κωνσταντίνου 12";
-            owner.officeCity = "Αθήνα";
-            owner.officePostalCode = "10437";
-            owner.persist();
-        }
+        Doctor owner = ensureDoctor(
+                DOCTOR_OWNER_AMKA,
+                "Γιάννης",
+                "Παπαδόπουλος",
+                DOCTOR_OWNER_EMAIL,
+                BcryptUtil.bcryptHash(DOCTOR_OWNER_PASSWORD),
+                "Καρδιολογία",
+                "ΑΤΤ-123456",
+                "Ιατρικός Σύλλογος Αθηνών",
+                "2104512367",
+                "Αγίου Κωνσταντίνου 12",
+                "Αθήνα",
+                "10437"
+        );
 
-        Doctor other = Doctor.find("amka", DOCTOR_OTHER_AMKA).firstResult();
-        if (other == null) {
-            other = new Doctor();
-            other.amka = DOCTOR_OTHER_AMKA;
-            other.firstName = "Μαρία";
-            other.lastName = "Καραγιάννη";
-            other.email = DOCTOR_OTHER_EMAIL;
-            other.passwordHash = BcryptUtil.bcryptHash(DOCTOR_OTHER_PASSWORD);
-            other.specialty = "Παθολογία";
-            other.licenseNumber = "ΑΤΤ-654321";
-            other.medicalAssociation = "Ιατρικός Σύλλογος Πειραιά";
-            other.phone = "2109988776";
-            other.officeStreet = "Ελευθερίου Βενιζέλου 5";
-            other.officeCity = "Πειραιάς";
-            other.officePostalCode = "18532";
-            other.persist();
-        }
+        ensureDoctor(
+                DOCTOR_OTHER_AMKA,
+                "Μαρία",
+                "Καραγιάννη",
+                DOCTOR_OTHER_EMAIL,
+                BcryptUtil.bcryptHash(DOCTOR_OTHER_PASSWORD),
+                "Παθολογία",
+                "ΑΤΤ-654321",
+                "Ιατρικός Σύλλογος Πειραιά",
+                "2109988776",
+                "Ελευθερίου Βενιζέλου 5",
+                "Πειραιάς",
+                "18532"
+        );
+
+        ensureDoctor(
+                "11111111111",
+                "Γιάννης",
+                "Παπαδόπουλος",
+                "doca@example.com",
+                BcryptUtil.bcryptHash("Abcdef1!"),
+                "Καρδιολογία",
+                "ΑΤΤ-10001",
+                "Ιατρικός Σύλλογος Αθηνών",
+                "2106543210",
+                "Λεωφόρος Συγγρού 210",
+                "Αθήνα",
+                "11745"
+        );
+
+        ensureDoctor(
+                "22222222222",
+                "Μαρία",
+                "Καραγιάννη",
+                "docb@example.com",
+                BcryptUtil.bcryptHash("Abcdef1!"),
+                "Ενδοκρινολογία",
+                "ΑΤΤ-20002",
+                "Ιατρικός Σύλλογος Πειραιά",
+                "2107778899",
+                "Ηρώων Πολυτεχνείου 35",
+                "Πειραιάς",
+                "18535"
+        );
 
         Patient patient = Patient.find("amka", PATIENT_AMKA).firstResult();
         if (patient == null) {
@@ -112,5 +136,37 @@ public class TestData {
         record.updatedAt = record.createdAt;
         record.persist();
         return record.id;
+    }
+
+    private Doctor ensureDoctor(String amka,
+                                String first,
+                                String last,
+                                String email,
+                                String passwordHash,
+                                String specialty,
+                                String licenseNumber,
+                                String association,
+                                String phone,
+                                String street,
+                                String city,
+                                String postalCode) {
+        Doctor doctor = Doctor.find("amka", amka).firstResult();
+        if (doctor == null) {
+            doctor = new Doctor();
+            doctor.amka = amka;
+            doctor.firstName = first;
+            doctor.lastName = last;
+            doctor.email = email;
+            doctor.passwordHash = passwordHash;
+            doctor.specialty = specialty;
+            doctor.licenseNumber = licenseNumber;
+            doctor.medicalAssociation = association;
+            doctor.phone = phone;
+            doctor.officeStreet = street;
+            doctor.officeCity = city;
+            doctor.officePostalCode = postalCode;
+            doctor.persist();
+        }
+        return doctor;
     }
 }

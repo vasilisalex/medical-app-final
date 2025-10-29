@@ -3,9 +3,11 @@ package org.medical.service;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.security.TestSecurity;
 import jakarta.inject.Inject;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.medical.model.AuditLog;
 import org.medical.model.Doctor;
+import org.medical.support.TestData;
 
 import java.util.List;
 
@@ -16,6 +18,14 @@ class AuditServiceTest {
 
     @Inject
     AuditService auditService;
+
+    @Inject
+    TestData testData;
+
+    @BeforeEach
+    void ensureSeedData() {
+        testData.ensureDataset();
+    }
 
     @Test
     @TestSecurity(user = "11111111111", roles = {"doctor"})
@@ -29,7 +39,7 @@ class AuditServiceTest {
         assertNotNull(d, "Seeded doctor not found");
 
         // when
-        auditService.log(action, patientAmka, recordId);
+        auditService.log(action, patientAmka, recordId, d);
 
         // then
         List<AuditLog> rows = AuditLog.list("doctorId = ?1 and patientAmka = ?2 and recordId = ?3 and action = ?4",
@@ -44,4 +54,3 @@ class AuditServiceTest {
         assertNotNull(al.at);
     }
 }
-

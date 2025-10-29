@@ -33,12 +33,14 @@ class MedicalRecordResourceTest {
 
     @Test
     void ownerDoctorCanUpdateRecordSuccessfully() {
-        Long recordId = testData.createOwnedRecord("Υπέρταση σταδίου Ι", LocalDate.of(2024, 4, 30));
+        LocalDate recordDate = LocalDate.now().minusDays(5);
+        LocalDate followUp = LocalDate.now().plusDays(15);
+        Long recordId = testData.createOwnedRecord("Υπέρταση σταδίου Ι", recordDate);
         String token = login(TestData.DOCTOR_OWNER_AMKA, TestData.DOCTOR_OWNER_PASSWORD);
 
         Map<String, Object> payload = Map.ofEntries(
                 entry("patientAmka", TestData.PATIENT_AMKA),
-                entry("date", "2024-04-30"),
+                entry("date", recordDate.toString()),
                 entry("sickness", "Ελεγχόμενη υπέρταση"),
                 entry("medication", "Αμλοδιπίνη 5mg"),
                 entry("exams", "Καμπύλη πίεσης 24ώρου"),
@@ -48,7 +50,7 @@ class MedicalRecordResourceTest {
                 entry("symptoms", "Ήπιος πονοκέφαλος"),
                 entry("diagnosisCode", "I10"),
                 entry("dosage", "1 δισκίο|30 ημέρες"),
-                entry("followUpDate", "2024-05-10"),
+                entry("followUpDate", followUp.toString()),
                 entry("notes", "Συνέχιση φαρμακευτικής αγωγής και παρακολούθηση")
         );
 
@@ -71,12 +73,14 @@ class MedicalRecordResourceTest {
 
     @Test
     void differentDoctorGetsForbiddenOnUpdate() {
-        Long recordId = testData.createOwnedRecord("Προγραμματισμένος έλεγχος", LocalDate.of(2024, 3, 20));
+        LocalDate recordDate = LocalDate.now().minusDays(10);
+        LocalDate followUp = LocalDate.now().plusDays(20);
+        Long recordId = testData.createOwnedRecord("Προγραμματισμένος έλεγχος", recordDate);
         String foreignToken = login(TestData.DOCTOR_OTHER_AMKA, TestData.DOCTOR_OTHER_PASSWORD);
 
         Map<String, Object> payload = Map.ofEntries(
                 entry("patientAmka", TestData.PATIENT_AMKA),
-                entry("date", "2024-03-20"),
+                entry("date", recordDate.toString()),
                 entry("sickness", "Ανανέωση ιστορικού"),
                 entry("medication", "Βιταμίνη D"),
                 entry("exams", "Γενικές εξετάσεις αίματος"),
@@ -86,7 +90,7 @@ class MedicalRecordResourceTest {
                 entry("symptoms", "Καμία νέα ενόχληση"),
                 entry("diagnosisCode", "Z00"),
                 entry("dosage", "1 κάψουλα|20 ημέρες"),
-                entry("followUpDate", "2024-04-05"),
+                entry("followUpDate", followUp.toString()),
                 entry("notes", "Προγραμματισμένη επίσκεψη χωρίς νέα αγωγή")
         );
 
@@ -110,9 +114,12 @@ class MedicalRecordResourceTest {
     void createGetAndDeleteRecordLifecycle() {
         String token = login(TestData.DOCTOR_OWNER_AMKA, TestData.DOCTOR_OWNER_PASSWORD);
 
+        LocalDate visitDate = LocalDate.now();
+        LocalDate followUp = visitDate.plusDays(14);
+
         Map<String, Object> payload = Map.ofEntries(
                 entry("patientAmka", TestData.PATIENT_AMKA),
-                entry("date", "2024-05-01"),
+                entry("date", visitDate.toString()),
                 entry("sickness", "Δοκιμαστική επίσκεψη"),
                 entry("medication", "Παρακεταμόλη"),
                 entry("exams", "Γενική αίματος"),
@@ -122,11 +129,11 @@ class MedicalRecordResourceTest {
                 entry("symptoms", "Ήπιος πυρετός"),
                 entry("diagnosisCode", "B34"),
                 entry("dosage", "1 δισκίο|5 ημέρες"),
-                entry("followUpDate", "2024-05-15"),
+                entry("followUpDate", followUp.toString()),
                 entry("notes", "Παρακολούθηση συμπτωμάτων στο σπίτι")
         );
 
-        Long recordId =
+        Number recordIdNumber =
                 given()
                         .contentType(JSON)
                         .header("Authorization", "Bearer " + token)
@@ -138,6 +145,7 @@ class MedicalRecordResourceTest {
                         .body("sickness", equalTo("Δοκιμαστική επίσκεψη"))
                         .extract()
                         .path("id");
+        Long recordId = recordIdNumber.longValue();
 
         given()
                 .header("Authorization", "Bearer " + token)

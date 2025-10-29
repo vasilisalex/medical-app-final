@@ -3,7 +3,11 @@ package org.medical.resource;
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
+import java.util.Map;
+
 import static io.restassured.RestAssured.given;
+import static java.util.Map.entry;
 import static org.hamcrest.Matchers.*;
 
 @QuarkusTest
@@ -36,22 +40,24 @@ class MedicalRecordPermissionsTest {
                 .extract().path("[0].id");
         long recId = recIdNum.longValue();
 
-        // Try to update as B
-        String body = "{\n" +
-                "  \"date\": \"2024-02-01\",\n" +
-                "  \"sickness\": \"Flu\",\n" +
-                "  \"medication\": \"Paracetamol\",\n" +
-                "  \"exams\": \"None\",\n" +
-                "  \"visitType\": \"Office\",\n" +
-                "  \"facility\": \"Clinic\",\n" +
-                "  \"doctorSpecialty\": \"Cardiology\",\n" +
-                "  \"symptoms\": \"Fever\",\n" +
-                "  \"diagnosisCode\": \"J10\",\n" +
-                "  \"dosage\": \"500mg\",\n" +
-                "  \"followUpDate\": \"2024-02-08\",\n" +
-                "  \"notes\": \"Attempted update by B\",\n" +
-                "  \"patientAmka\": \"99999999999\"\n" +
-                "}";
+        LocalDate visitDate = LocalDate.now().minusDays(2);
+        LocalDate followUp = LocalDate.now().plusDays(7);
+
+        Map<String, Object> body = Map.ofEntries(
+                entry("date", visitDate.toString()),
+                entry("sickness", "Flu"),
+                entry("medication", "Paracetamol"),
+                entry("exams", "None"),
+                entry("visitType", "Office"),
+                entry("facility", "Clinic"),
+                entry("doctorSpecialty", "Cardiology"),
+                entry("symptoms", "Fever"),
+                entry("diagnosisCode", "J10"),
+                entry("dosage", "500mg"),
+                entry("followUpDate", followUp.toString()),
+                entry("notes", "Attempted update by B"),
+                entry("patientAmka", "99999999999")
+        );
 
         given()
                 .header("Authorization", "Bearer " + tokenB)
@@ -63,6 +69,6 @@ class MedicalRecordPermissionsTest {
                 .statusCode(403)
                 .body("error", is("forbidden"))
                 .body("code", is("forbidden"))
-                .body("message", containsString("Only the creating doctor"));
+                .body("message", containsString("Μόνο ο δημιουργός γιατρός"));
     }
 }

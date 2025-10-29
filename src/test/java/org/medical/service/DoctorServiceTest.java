@@ -3,12 +3,14 @@ package org.medical.service;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.security.TestSecurity;
 import jakarta.inject.Inject;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import io.quarkus.elytron.security.common.BcryptUtil;
 import org.medical.dto.ChangePasswordDTO;
 import org.medical.dto.UpdateDoctorDTO;
 import org.medical.error.ApiException;
 import org.medical.model.Doctor;
+import org.medical.support.TestData;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,6 +19,14 @@ class DoctorServiceTest {
 
     @Inject
     DoctorService doctorService;
+
+    @Inject
+    TestData testData;
+
+    @BeforeEach
+    void ensureSeedData() {
+        testData.ensureDataset();
+    }
 
     @Test
     @TestSecurity(user = "11111111111", roles = {"doctor"})

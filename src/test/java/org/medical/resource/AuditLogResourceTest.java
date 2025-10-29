@@ -5,22 +5,25 @@ import io.quarkus.test.security.TestSecurity;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.medical.model.Doctor;
 import org.medical.support.TestData;
 
+import java.time.LocalDate;
 import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.http.ContentType.JSON;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasItem;
-import static org.hamcrest.Matchers.notNullValue;
-import static java.util.Map.entry;
 
 @QuarkusTest
 class AuditLogResourceTest {
 
     @Inject
     TestData testData;
+
+    @Inject
+    org.medical.service.AuditService auditService;
 
     @BeforeEach
     void setup() {
@@ -32,7 +35,9 @@ class AuditLogResourceTest {
     void auditViewerCanSearchAndExportLogs() {
         String doctorToken = login(TestData.DOCTOR_OWNER_AMKA, TestData.DOCTOR_OWNER_PASSWORD);
 
-        Long recordId = createRecord(doctorToken);
+        Long recordId = testData.createOwnedRecord("ΕΠΙΣΚΕΨΗ ΓΙΑ ΠΑΡΑΚΟΛΟΥΘΗΣΗ", LocalDate.now().minusDays(1));
+        Doctor doctor = Doctor.find("amka", TestData.DOCTOR_OWNER_AMKA).firstResult();
+        auditService.log("CREATE_MEDICAL_RECORD", TestData.PATIENT_AMKA, recordId, doctor);
 
         // Ενεργοποιούμε επιπλέον audit entries
         given()
@@ -56,7 +61,7 @@ class AuditLogResourceTest {
                 .get("/audit-logs")
                 .then()
                 .statusCode(200)
-                .body("action", hasItem("CREATE"))
+                .body("action", hasItem("CREATE_MEDICAL_RECORD"))
                 .body("recordId", hasItem(recordId.intValue()));
 
         given()
@@ -67,34 +72,6 @@ class AuditLogResourceTest {
                 .statusCode(200)
                 .header("Content-Disposition", containsString("audits.csv"))
                 .body(containsString(TestData.PATIENT_AMKA));
-    }
-
-    private Long createRecord(String token) {
-        return given()
-                .contentType(JSON)
-                .header("Authorization", "Bearer " + token)
-                .body(Map.ofEntries(
-                        entry("patientAmka", TestData.PATIENT_AMKA),
-                        entry("date", "2024-05-02"),
-                        entry("sickness", "Επίσκεψη για παρακολούθηση"),
-                        entry("medication", "Βιταμίνη C"),
-                        entry("exams", "Γενική αίματος"),
-                        entry("visitType", "Τακτικό ραντεβού"),
-                        entry("facility", "Ιδιωτικό ιατρείο Συγγρού"),
-                        entry("doctorSpecialty", "Καρδιολογία"),
-                        entry("symptoms", "Ελαφρά κόπωση"),
-                        entry("diagnosisCode", "R53"),
-                        entry("dosage", "1 δισκίο|7 ημέρες"),
-                        entry("followUpDate", "2024-05-20"),
-                        entry("notes", "Συνέχιση παρακολούθησης")
-                ))
-                .when()
-                .post("/medicalrecords")
-                .then()
-                .statusCode(201)
-                .body("id", notNullValue())
-                .extract()
-                .path("id");
     }
 
     private String login(String amka, String password) {

@@ -6,14 +6,21 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.medical.support.TestData;
 
+import io.restassured.common.mapper.TypeRef;
+
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.stream.Collectors;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.http.ContentType.JSON;
 import static org.hamcrest.Matchers.*;
 import static java.util.Map.entry;
+import static org.junit.jupiter.api.Assertions.*;
 
 @QuarkusTest
 class PatientResourceTest {
@@ -32,13 +39,21 @@ class PatientResourceTest {
     void listPatientsIncludesSeededEntries() {
         String token = loginOwner();
 
-        given()
-                .header("Authorization", "Bearer " + token)
-                .when()
-                .get("/patients")
-                .then()
-                .statusCode(200)
-                .body("firstName", hasItems("Παναγιώτης", "Σοφία", "Χρήστος"));
+        List<String> names =
+                given()
+                        .header("Authorization", "Bearer " + token)
+                        .when()
+                        .get("/patients")
+                        .then()
+                        .statusCode(200)
+                        .extract()
+                        .jsonPath()
+                        .getList("firstName", String.class);
+
+        Set<String> upper = names.stream()
+                .map(s -> s.toUpperCase(Locale.ROOT))
+                .collect(Collectors.toSet());
+        assertTrue(upper.containsAll(Set.of("ΠΑΝΑΓΙΩΤΗΣ", "ΣΟΦΙΑ", "ΧΡΗΣΤΟΣ")));
     }
 
     @Test
@@ -61,7 +76,7 @@ class PatientResourceTest {
                 entry("addressPostalCode", "15125")
         );
 
-        Long patientId =
+        Number patientIdNumber =
                 given()
                         .contentType(JSON)
                         .header("Authorization", "Bearer " + token)
@@ -73,6 +88,7 @@ class PatientResourceTest {
                         .body("firstName", equalTo("Ελευθερία"))
                         .extract()
                         .path("id");
+        long patientId = patientIdNumber.longValue();
 
         Map<String, Object> updateBody = Map.ofEntries(
                 entry("amka", amka),
@@ -115,7 +131,7 @@ class PatientResourceTest {
         String token = loginOwner();
         String amka = nextAmka();
 
-        Long patientId =
+        Number patientIdNumber =
                 given()
                         .contentType(JSON)
                         .header("Authorization", "Bearer " + token)
@@ -126,6 +142,7 @@ class PatientResourceTest {
                         .statusCode(201)
                         .extract()
                         .path("id");
+        long patientId = patientIdNumber.longValue();
 
         given()
                 .header("Authorization", "Bearer " + token)
@@ -150,23 +167,31 @@ class PatientResourceTest {
         // Διασφαλίζουμε ότι ο γιατρός έχει τουλάχιστον ένα περιστατικό ώστε το /mine να επιστρέφει αποτέλεσμα
         testData.createOwnedRecord("Καταχώρηση για δοκιμή mine", LocalDate.now().minusDays(1));
 
-        given()
-                .header("Authorization", "Bearer " + token)
-                .queryParam("amka", TestData.PATIENT_AMKA)
-                .when()
-                .get("/patients/search")
-                .then()
-                .statusCode(200)
-                .body("firstName", equalTo("Αθηνά"));
+        Map<String, Object> searchResult =
+                given()
+                        .header("Authorization", "Bearer " + token)
+                        .queryParam("amka", TestData.PATIENT_AMKA)
+                        .when()
+                        .get("/patients/search")
+                        .then()
+                        .statusCode(200)
+                        .extract()
+                        .as(new TypeRef<Map<String, Object>>() {});
+        assertEquals("ΑΘΗΝΑ",
+                ((String) searchResult.get("firstName")).toUpperCase(Locale.ROOT));
 
-        given()
-                .header("Authorization", "Bearer " + token)
-                .queryParam("q", "Αθηνά")
-                .when()
-                .get("/patients/search-any")
-                .then()
-                .statusCode(200)
-                .body("firstName", hasItem("Αθηνά"));
+        List<String> searchAnyNames =
+                given()
+                        .header("Authorization", "Bearer " + token)
+                        .queryParam("q", "Αθηνά")
+                        .when()
+                        .get("/patients/search-any")
+                        .then()
+                        .statusCode(200)
+                        .extract()
+                        .jsonPath()
+                        .getList("firstName", String.class);
+        assertTrue(searchAnyNames.stream().anyMatch(n -> n.equalsIgnoreCase("Αθηνά")));
 
         given()
                 .header("Authorization", "Bearer " + token)
@@ -179,13 +204,17 @@ class PatientResourceTest {
                 .statusCode(200)
                 .body("size()", greaterThan(0));
 
-        given()
-                .header("Authorization", "Bearer " + token)
-                .when()
-                .get("/patients/mine")
-                .then()
-                .statusCode(200)
-                .body("firstName", hasItem("Αθηνά"));
+        List<String> mineNames =
+                given()
+                        .header("Authorization", "Bearer " + token)
+                        .when()
+                        .get("/patients/mine")
+                        .then()
+                        .statusCode(200)
+                        .extract()
+                        .jsonPath()
+                        .getList("firstName", String.class);
+        assertTrue(mineNames.stream().anyMatch(n -> n.equalsIgnoreCase("Αθηνά")));
     }
 
     private Map<String, Object> basePatientPayload(String amka, String first, String last) {

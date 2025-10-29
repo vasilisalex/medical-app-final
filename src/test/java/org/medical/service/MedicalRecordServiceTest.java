@@ -33,7 +33,7 @@ class MedicalRecordServiceTest {
     void createRecordPersistsDataAndAuditWithGreekValues() {
         CreateMedicalRecordDTO dto = new CreateMedicalRecordDTO();
         dto.patientAmka = TestData.PATIENT_AMKA;
-        dto.date = LocalDate.of(2024, 5, 9);
+        dto.date = LocalDate.now().minusDays(1);
         dto.sickness = "Οξεία βρογχίτιδα";
         dto.medication = "Σιρόπι με θυμάρι";
         dto.exams = "Ακτινογραφία θώρακος";
@@ -43,7 +43,7 @@ class MedicalRecordServiceTest {
         dto.symptoms = "Έντονος βήχας, δύσπνοια";
         dto.diagnosisCode = "J20";
         dto.dosage = "10ml/4 ώρες|5 ημέρες";
-        dto.followUpDate = dto.date.plusDays(7);
+        dto.followUpDate = LocalDate.now().plusDays(7);
         dto.notes = "Προτείνεται επανεξέταση αν επιμείνει ο πυρετός.";
 
         MedicalRecord created = medicalRecordService.create(dto);
@@ -57,7 +57,7 @@ class MedicalRecordServiceTest {
 
         AuditLog audit = AuditLog.find("recordId", created.id).firstResult();
         assertNotNull(audit, "Πρέπει να καταγραφεί audit log");
-        assertEquals("CREATE", audit.action);
+        assertEquals("CREATE_MEDICAL_RECORD", audit.action);
         assertEquals(TestData.PATIENT_AMKA, audit.patientAmka);
         assertNotNull(audit.doctorId, "Το audit πρέπει να αποθηκεύει το id του γιατρού");
     }
