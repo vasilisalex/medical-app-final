@@ -1,0 +1,17 @@
+/Users/vasilis/medical-app/src/test/java/org/medical/error/ApiExceptionMapperTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/error/SecurityExceptionMappersTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/error/TestErrorResource.java
+/Users/vasilis/medical-app/src/test/java/org/medical/error/ValidationExceptionMapperTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/resource/AuditLogResourceTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/resource/DevTokenResourceTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/resource/DoctorResourceIT.java
+/Users/vasilis/medical-app/src/test/java/org/medical/resource/DoctorResourceTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/resource/MedicalRecordPermissionsTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/resource/MedicalRecordResourceTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/resource/PatientResourceTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/service/AuditLogCountsTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/service/AuditServiceTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/service/DoctorServiceTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/service/MedicalRecordServiceTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/service/PatientServiceTest.java
+/Users/vasilis/medical-app/src/test/java/org/medical/support/TestData.java

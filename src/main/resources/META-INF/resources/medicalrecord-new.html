@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Νέα Εγγραφή Ιατρικού Ιστορικού</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/dashboard.html">Medical App</a>
+      <div class="d-flex gap-2">
+        <a id="backToPatient" class="btn btn-outline-secondary btn-sm" href="#">Πίσω στον ασθενή</a>
+        <button id="logoutBtn" class="btn btn-outline-danger btn-sm">Αποσύνδεση</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Στοιχεία Ασθενή</h5>
+        <div class="kv-grid kv-read">
+          <div class="kv-field">
+            <div class="kv-label">AMKA</div>
+            <div class="kv-value"><span id="pAmka"></span></div>
+          </div>
+          <div class="kv-field">
+            <div class="kv-label">Ονοματεπώνυμο</div>
+            <div class="kv-value"><span id="pName"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Νέα Εγγραφή</h5>
+        <form id="newRecForm" class="row g-3 form-kv form-md">
+          <!-- 1η γραμμή: Ημερομηνία, Διάγνωση, ICD-10 -->
+          <div class="col-md-3">
+            <label class="form-label">Ημερομηνία</label>
+            <input id="date" type="date" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Διάγνωση</label>
+            <input id="sickness" class="form-control to-upper" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">ICD-10</label>
+            <input id="diagnosisCode" class="form-control to-upper" />
+          </div>
+
+          <!-- 2η γραμμή: Συμπτώματα -->
+          <div class="col-12">
+            <label class="form-label">Συμπτώματα</label>
+            <input id="symptoms" class="form-control to-upper" />
+          </div>
+
+          <!-- 3η γραμμή: Εξετάσεις -->
+          <div class="col-12">
+            <label class="form-label">Εξετάσεις</label>
+            <input id="exams" class="form-control to-upper" />
+          </div>
+
+          <!-- 5η γραμμή: Αγωγή (πολλαπλές γραμμές: Φάρμακο – Δοσολογία – Διάρκεια) -->
+          <div class="col-12">
+            <div class="section-title">Αγωγή</div>
+            <div id="rxList" class="rx-list"></div>
+            <button id="addRxBtn" type="button" class="btn btn-outline-secondary btn-sm mt-2">+ Προσθήκη αγωγής</button>
+          </div>
+
+          <!-- 6η γραμμή: Τύπος Επίσκεψης, Δομή/Μονάδα (πάνω από Επανεξέταση) -->
+          <div class="col-md-6">
+            <label class="form-label">Τύπος Επίσκεψης</label>
+            <select id="visitType" class="form-select">
+              <option value=""></option>
+              <option>Τακτική Επίσκεψη</option>
+              <option>Επανεξέταση</option>
+              <option>Επείγον Περιστατικό</option>
+              <option>Προληπτικός Έλεγχος</option>
+              <option>Τηλεσυμβουλευτική / Εξ Αποστάσεως</option>
+              <option>Παραπομπή / Συμβουλευτική</option>
+              <option>Νοσηλεία / Εισαγωγή</option>
+              <option>Έκδοση Ιατρικής Βεβαίωσης / Συνταγογράφηση</option>
+              <option>Επανέλεγχος Εξετάσεων</option>
+              <option>Άλλο</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Δομή/Μονάδα</label>
+            <input id="facility" class="form-control to-upper" placeholder="Νοσοκομείο/Κλινική/Ιατρείο" />
+          </div>
+
+          <!-- 7η γραμμή: Επανεξέταση -->
+          <div class="col-md-3">
+            <label class="form-label">Επανεξέταση</label>
+            <input id="followUpDate" type="date" class="form-control" />
+          </div>
+
+          <!-- 8η γραμμή: Σημειώσεις -->
+          <div class="col-12">
+            <label class="form-label">Σημειώσεις</label>
+            <textarea id="notes" class="form-control to-upper" rows="3"></textarea>
+          </div>
+
+          <div class="col-12">
+            <button class="btn btn-success" type="submit">Καταχώρηση</button>
+            <span id="msg" class="ms-2 text-danger"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/uppercase.js"></script>
+  <script>
+    const token = localStorage.getItem('jwt');
+    if (!token) window.location.href = '/login.html';
+    const params = new URLSearchParams(location.search);
+    const amka = params.get('amka');
+    document.getElementById('logoutBtn').addEventListener('click', () => { localStorage.removeItem('jwt'); window.location.href = '/'; });
+    document.getElementById('backToPatient').href = `/patient.html?amka=${encodeURIComponent(amka)}`;
+
+    async function loadPatient() {
+      const res = await fetch(`/patients/search?amka=${encodeURIComponent(amka)}`, { headers: { 'Authorization': 'Bearer ' + token }});
+      if (!res.ok) return; const p = await res.json();
+      document.getElementById('pAmka').textContent = p.amka || '';
+      document.getElementById('pName').textContent = `${p.firstName||''} ${p.lastName||''}`.trim();
+    }
+    loadPatient();
+
+    let currentDoctorSpec = '';
+    async function loadDoctor() {
+      try {
+        const res = await fetch('/doctors/me', { headers: { 'Authorization': 'Bearer ' + token } });
+        if (!res.ok) return;
+        const d = await res.json();
+        const drNameEl = document.getElementById('drName');
+        if (drNameEl) drNameEl.textContent = `${d.firstName||''} ${d.lastName||''}`.trim();
+        currentDoctorSpec = d.specialty || '';
+        const drSpecEl = document.getElementById('drSpec');
+        if (drSpecEl) drSpecEl.textContent = currentDoctorSpec;
+      } catch {}
+    }
+    loadDoctor();
+
+    const form = document.getElementById('newRecForm');
+    const msg = document.getElementById('msg');
+    // Dynamic medications list
+    const rxList = document.getElementById('rxList');
+    const addRxBtn = document.getElementById('addRxBtn');
+    function addRxRow(values = {}){
+      const row = document.createElement('div');
+      row.className = 'row g-2 rx-item';
+      const esc = (s) => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      row.innerHTML = `
+        <div class="col-md-5">
+          <label class="form-label">Φάρμακο</label>
+          <input class="form-control to-upper rx-drug" value="${esc(values.drug)}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Δοσολογία</label>
+          <input class="form-control to-upper rx-dose" value="${esc(values.dosage)}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Διάρκεια</label>
+          <input class="form-control to-upper rx-duration" value="${esc(values.duration)}">
+        </div>
+        <div class="col-md-1 col-auto d-flex align-items-end">
+          <button type="button" class="btn btn-outline-danger btn-sm rx-remove">−</button>
+        </div>`;
+      rxList.appendChild(row);
+      row.querySelector('.rx-remove').addEventListener('click', ()=> row.remove());
+    }
+    addRxBtn.addEventListener('click', ()=> addRxRow());
+    // start with one row
+    addRxRow();
+
+    // Ημερομηνίες: ημερομηνία <= σήμερα, επανεξέταση > σήμερα
+    const dateEl = document.getElementById('date');
+    const followEl = document.getElementById('followUpDate');
+    (function setDateConstraints(){
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth()+1).padStart(2,'0');
+      const dd = String(today.getDate()).padStart(2,'0');
+      const todayStr = `${yyyy}-${mm}-${dd}`;
+      if (dateEl) dateEl.max = todayStr;
+      if (followEl) {
+        const tomorrow = new Date(today.getTime()+24*60*60*1000);
+        const tyyyy = tomorrow.getFullYear();
+        const tmm = String(tomorrow.getMonth()+1).padStart(2,'0');
+        const tdd = String(tomorrow.getDate()).padStart(2,'0');
+        followEl.min = `${tyyyy}-${tmm}-${tdd}`;
+      }
+    })();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); msg.textContent='';
+      // Build medications arrays
+      const rxItems = Array.from(rxList.querySelectorAll('.rx-item')).map(row => ({
+        drug: row.querySelector('.rx-drug')?.value.trim() || '',
+        dosage: row.querySelector('.rx-dose')?.value.trim() || '',
+        duration: row.querySelector('.rx-duration')?.value.trim() || ''
+      })).filter(i => i.drug || i.dosage || i.duration);
+
+      const payload = {
+        patientAmka: amka,
+        date: document.getElementById('date').value,
+        sickness: document.getElementById('sickness').value.trim(),
+        medication: rxItems.map(i => i.drug).join('; '),
+        exams: document.getElementById('exams').value.trim(),
+        visitType: document.getElementById('visitType').value.trim(),
+        facility: document.getElementById('facility').value.trim(),
+        doctorSpecialty: (currentDoctorSpec || '').trim(),
+        symptoms: document.getElementById('symptoms').value.trim(),
+        diagnosisCode: document.getElementById('diagnosisCode').value.trim(),
+        dosage: rxItems.map(i => `${i.dosage}|${i.duration}`).join('; '),
+        followUpDate: document.getElementById('followUpDate').value,
+        notes: document.getElementById('notes').value.trim()
+      };
+      if (!payload.date || !payload.sickness) { msg.textContent='Συμπληρώστε ημερομηνία και διάγνωση'; return; }
+      // Client-side κανόνες ημερομηνιών
+      const today = new Date(); today.setHours(0,0,0,0);
+      const d = new Date(payload.date); d.setHours(0,0,0,0);
+      if (d.getTime() > today.getTime()) { msg.textContent='Η ημερομηνία δεν μπορεί να είναι στο μέλλον'; return; }
+      if (payload.followUpDate) {
+        const f = new Date(payload.followUpDate); f.setHours(0,0,0,0);
+        if (f.getTime() <= today.getTime()) { msg.textContent='Η επανεξέταση πρέπει να είναι σε μελλοντική ημερομηνία'; return; }
+      }
+      try {
+        const res = await fetch('/medicalrecords', { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body: JSON.stringify(payload)});
+        const data = await res.json().catch(()=>({}));
+        if (!res.ok) { msg.textContent = (Array.isArray(data.errors)&&data.errors[0]?.message) || data.error || 'Αποτυχία καταχώρησης'; return; }
+        window.location.href = `/patient.html?amka=${encodeURIComponent(amka)}`;
+      } catch(err){ console.error(err); msg.textContent='Σφάλμα σύνδεσης'; }
+    });
+  </script>
+</body>
+</html>

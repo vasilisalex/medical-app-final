@@ -1,0 +1,76 @@
+@startuml
+left to right direction
+actor Doctor as D
+actor "Audit Viewer" as AV
+
+rectangle "Medical App" {
+  usecase "Register" as UC1
+  usecase "Login" as UC2
+  usecase "View Profile" as UC3
+  usecase "Update Profile" as UC4
+  usecase "Change Password" as UC5
+
+  usecase "Create Patient" as UCP1
+  usecase "Update Patient" as UCP2
+  usecase "Delete Patient" as UCP3
+  usecase "Search Patient by AMKA" as UCP4
+  usecase "Get Patient Profile by AMKA" as UCP8
+  usecase "My Patients" as UCP5
+  usecase "Search Any" as UCP6
+  usecase "Search Advanced" as UCP7
+
+  usecase "Create Record" as UCM1
+  usecase "View Records by Patient" as UCM2
+  usecase "View Record by ID" as UCM3
+  usecase "Update Record" as UCM4
+  usecase "Delete Record" as UCM5
+
+  usecase "View Audit Logs" as UAL1
+  usecase "Export Audit CSV" as UAL2
+}
+
+D --> UC1
+D --> UC2
+D --> UC3
+D --> UC4
+D --> UC5
+
+D --> UCP1
+D --> UCP2
+D --> UCP3
+D --> UCP4
+D --> UCP8
+D --> UCP5
+D --> UCP6
+D --> UCP7
+
+D --> UCM1
+D --> UCM2
+D --> UCM3
+D --> UCM4
+D --> UCM5
+
+AV --> UAL1
+AV --> UAL2
+
+note right of UCM5
+Only the creating doctor can delete
+end note
+
+note right of UCM4
+Only the creating doctor can update
+end note
+
+note right of UCM3
+When viewer is not the creating doctor,
+show creator's doctor details (name, specialty,
+office address, phone, email)
+end note
+
+note bottom of UC1
+Public
+end note
+note bottom of UC2
+Public
+end note
+@enduml

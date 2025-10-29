@@ -1,0 +1,361 @@
+# Created at 2025-10-10T00:11:59.959
+Exiting self fork JVM. Received SHUTDOWN command from Maven shutdown hook.
+Thread dump before exiting the process (54724@192.168.2.5):
+"main" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@25/java.lang.ClassLoader.defineClass1(Native Method)
+        at java.base@25/java.lang.ClassLoader.defineClass(ClassLoader.java:962)
+        at app//io.quarkus.bootstrap.classloading.QuarkusClassLoader.loadClass(QuarkusClassLoader.java:558)
+        at app//io.quarkus.bootstrap.classloading.QuarkusClassLoader.loadClass(QuarkusClassLoader.java:517)
+        at org.codehaus.groovy.runtime.FormatHelper.<clinit>(FormatHelper.java:71)
+        at org.codehaus.groovy.runtime.typehandling.DefaultTypeTransformation.castToType(DefaultTypeTransformation.java:233)
+        at org.codehaus.groovy.runtime.ScriptBytecodeAdapter.castToType(ScriptBytecodeAdapter.java:621)
+        at io.restassured.internal.support.PathSupport.mergeAndRemoveDoubleSlash(PathSupport.groovy:37)
+        at io.restassured.internal.support.PathSupport$mergeAndRemoveDoubleSlash$0.callStatic(Unknown Source)
+        at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallStatic(CallSiteArray.java:53)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callStatic(AbstractCallSite.java:217)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callStatic(AbstractCallSite.java:240)
+        at io.restassured.internal.RequestSpecificationImpl.getTargetPath(RequestSpecificationImpl.groovy:1391)
+        at io.restassured.internal.RequestSpecificationImpl.this$2$getTargetPath(RequestSpecificationImpl.groovy)
+        at java.base@25/java.lang.invoke.LambdaForm$DMH/0x00001f8001064400.invokeVirtual(LambdaForm$DMH)
+        at java.base@25/java.lang.invoke.LambdaForm$MH/0x00001f800123d400.invoke(LambdaForm$MH)
+        at java.base@25/java.lang.invoke.Invokers$Holder.invokeExact_MT(Invokers$Holder)
+        at java.base@25/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:155)
+        at java.base@25/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+        at java.base@25/java.lang.reflect.Method.invoke(Method.java:565)
+        at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+        at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+        at groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1333)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1088)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:790)
+        at io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)
+        at org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)
+        at org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.callCurrent(PogoInterceptableSite.java:57)
+        at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallCurrent(CallSiteArray.java:49)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:171)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+        at io.restassured.internal.RequestSpecificationImpl.partiallyApplyPathParams(RequestSpecificationImpl.groovy:1733)
+        at java.base@25/java.lang.invoke.LambdaForm$DMH/0x00001f8001c5b000.invokeVirtual(LambdaForm$DMH)
+        at java.base@25/java.lang.invoke.LambdaForm$MH/0x00001f8001c5c000.invoke(LambdaForm$MH)
+        at java.base@25/java.lang.invoke.LambdaForm$MH/0x00001f8001c3d000.invokeExact_MT(LambdaForm$MH)
+        at java.base@25/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:157)
+        at java.base@25/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+        at java.base@25/java.lang.reflect.Method.invoke(Method.java:565)
+        at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+        at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+        at groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1333)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1088)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:790)
+        at io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)
+        at org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)
+        at org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.callCurrent(PogoInterceptableSite.java:57)
+        at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallCurrent(CallSiteArray.java:49)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:171)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:203)
+        at io.restassured.internal.RequestSpecificationImpl.newFilterContext(RequestSpecificationImpl.groovy:1089)
+        at java.base@25/java.lang.invoke.LambdaForm$DMH/0x00001f8001231000.invokeVirtual(LambdaForm$DMH)
+        at java.base@25/java.lang.invoke.LambdaForm$MH/0x00001f80019d0000.invoke(LambdaForm$MH)
+        at java.base@25/java.lang.invoke.LambdaForm$MH/0x00001f8001c3d000.invokeExact_MT(LambdaForm$MH)
+        at java.base@25/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:157)
+        at java.base@25/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+        at java.base@25/java.lang.reflect.Method.invoke(Method.java:565)
+        at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+        at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+        at groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1333)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1088)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:790)
+        at io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)
+        at org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)
+        at org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.callCurrent(PogoInterceptableSite.java:57)
+        at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallCurrent(CallSiteArray.java:49)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:171)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:203)
+        at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1702)
+        at io.restassured.internal.RequestSpecificationImpl.this$2$applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy)
+        at java.base@25/java.lang.invoke.LambdaForm$DMH/0x00001f8001231000.invokeVirtual(LambdaForm$DMH)
+        at java.base@25/java.lang.invoke.LambdaForm$MH/0x00001f8001c45400.invoke(LambdaForm$MH)
+        at java.base@25/java.lang.invoke.LambdaForm$MH/0x00001f8001c3d000.invokeExact_MT(LambdaForm$MH)
+        at java.base@25/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:157)
+        at java.base@25/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+        at java.base@25/java.lang.reflect.Method.invoke(Method.java:565)
+        at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+        at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+        at groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1333)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1088)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+        at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:790)
+        at io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)
+        at org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)
+        at org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.callCurrent(PogoInterceptableSite.java:57)
+        at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallCurrent(CallSiteArray.java:49)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:171)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:203)
+        at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1710)
+        at io.restassured.internal.RequestSpecificationImpl.this$2$applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy)
+        at java.base@25/java.lang.invoke.LambdaForm$DMH/0x00001f8001231000.invokeVirtual(LambdaForm$DMH)
+        at java.base@25/java.lang.invoke.LambdaForm$MH/0x00001f8001c45000.invoke(LambdaForm$MH)
+        at java.base@25/java.lang.invoke.LambdaForm$MH/0x00001f8001c3d000.invokeExact_MT(LambdaForm$MH)
+        at java.base@25/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:157)
+        at java.base@25/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+        at java.base@25/java.lang.reflect.Method.invoke(Method.java:565)
+        at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+        at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+
+"Reference Handler" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@25/java.lang.ref.Reference.waitForReferencePendingList(Native Method)
+        at java.base@25/java.lang.ref.Reference.processPendingReferences(Reference.java:246)
+        at java.base@25/java.lang.ref.Reference$ReferenceHandler.run(Reference.java:208)
+
+"Finalizer" 
+   java.lang.Thread.State: WAITING
+        at java.base@25/java.lang.Object.wait0(Native Method)
+        at java.base@25/java.lang.Object.wait(Object.java:389)
+        at java.base@25/java.lang.Object.wait(Object.java:351)
+        at java.base@25/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:137)
+        at java.base@25/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:215)
+        at java.base@25/java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:165)
+
+"Signal Dispatcher" 
+   java.lang.Thread.State: RUNNABLE
+
+"Notification Thread" 
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@25/java.lang.Object.wait0(Native Method)
+        at java.base@25/java.lang.Object.wait(Object.java:389)
+        at java.base@25/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:123)
+        at java.base@25/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:201)
+        at java.base@25/jdk.internal.ref.CleanerImpl.run(CleanerImpl.java:146)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+        at java.base@25/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:148)
+
+"surefire-forkedjvm-stream-flusher" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+        at java.base@25/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1803)
+        at java.base@25/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1166)
+        at java.base@25/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+        at java.base@25/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+        at java.base@25/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+        at java.base@25/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+
+"surefire-forkedjvm-command-thread" 
+   java.lang.Thread.State: RUNNABLE
+        at java.management@25/sun.management.ThreadImpl.getThreadInfo1(Native Method)
+        at java.management@25/sun.management.ThreadImpl.getThreadInfo(ThreadImpl.java:184)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.generateThreadDump(ForkedBooter.java:579)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.access$600(ForkedBooter.java:79)
+        at app//org.apache.maven.surefire.booter.ForkedBooter$4.update(ForkedBooter.java:315)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.callListeners(CommandReader.java:357)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.exitByConfiguration(CommandReader.java:367)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.run(CommandReader.java:330)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+
+"Reference Reaper #1" 
+   java.lang.Thread.State: WAITING
+        at java.base@25/java.lang.Object.wait0(Native Method)
+        at java.base@25/java.lang.Object.wait(Object.java:389)
+        at java.base@25/java.lang.Object.wait(Object.java:351)
+        at java.base@25/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:137)
+        at java.base@25/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:215)
+        at app//io.smallrye.common.ref.References$ReaperThread.run(References.java:63)
+
+"Quarkus hang detection timer thread" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+        at java.base@25/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1803)
+        at java.base@25/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1166)
+        at java.base@25/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+        at java.base@25/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+        at java.base@25/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+        at java.base@25/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+
+"ForkJoinPool.commonPool-worker-1" 
+   java.lang.Thread.State: WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2109)
+        at java.base@25/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2063)
+        at java.base@25/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2027)
+        at java.base@25/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+
+"ForkJoinPool.commonPool-worker-2" 
+   java.lang.Thread.State: WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2109)
+        at java.base@25/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2063)
+        at java.base@25/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2027)
+        at java.base@25/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+
+"ForkJoinPool.commonPool-worker-3" 
+   java.lang.Thread.State: WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2109)
+        at java.base@25/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2063)
+        at java.base@25/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2027)
+        at java.base@25/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+
+"ForkJoinPool.commonPool-worker-4" 
+   java.lang.Thread.State: WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2109)
+        at java.base@25/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2063)
+        at java.base@25/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2027)
+        at java.base@25/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+
+"ForkJoinPool.commonPool-worker-6" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2109)
+        at java.base@25/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2063)
+        at java.base@25/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2027)
+        at java.base@25/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+
+"ForkJoinPool.commonPool-worker-7" 
+   java.lang.Thread.State: WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2109)
+        at java.base@25/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2063)
+        at java.base@25/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2027)
+        at java.base@25/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+
+"ForkJoinPool.commonPool-worker-5" 
+   java.lang.Thread.State: WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2109)
+        at java.base@25/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2063)
+        at java.base@25/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2027)
+        at java.base@25/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+
+"executor-thread-1" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+        at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2458)
+        at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1673)
+        at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1594)
+        at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+        at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+        at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+
+"vertx-blocked-thread-checker" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@25/java.lang.Object.wait0(Native Method)
+        at java.base@25/java.lang.Object.wait(Object.java:389)
+        at java.base@25/java.util.TimerThread.mainLoop(Timer.java:569)
+        at java.base@25/java.util.TimerThread.run(Timer.java:522)
+
+"agroal-11" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@25/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@25/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+        at java.base@25/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1803)
+        at java.base@25/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1166)
+        at java.base@25/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+        at java.base@25/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+        at java.base@25/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+        at java.base@25/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+
+"PostgreSQL-JDBC-Cleaner" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@25/java.lang.Object.wait0(Native Method)
+        at java.base@25/java.lang.Object.wait(Object.java:389)
+        at java.base@25/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:123)
+        at java.base@25/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:201)
+        at app//org.postgresql.util.LazyCleaner$1.run(LazyCleaner.java:131)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+
+"Transaction Reaper" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@25/java.lang.Object.wait0(Native Method)
+        at java.base@25/java.lang.Object.wait(Object.java:389)
+        at com.arjuna.ats.internal.arjuna.coordinator.ReaperThread.run(ReaperThread.java:63)
+
+"Transaction Reaper Worker 0" 
+   java.lang.Thread.State: WAITING
+        at java.base@25/java.lang.Object.wait0(Native Method)
+        at java.base@25/java.lang.Object.wait(Object.java:389)
+        at java.base@25/java.lang.Object.wait(Object.java:351)
+        at com.arjuna.ats.arjuna.coordinator.TransactionReaper.waitForWork(TransactionReaper.java:333)
+        at com.arjuna.ats.internal.arjuna.coordinator.ReaperWorkerThread.run(ReaperWorkerThread.java:48)
+
+"vert.x-eventloop-thread-0" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@25/sun.nio.ch.KQueue.poll(Native Method)
+        at java.base@25/sun.nio.ch.KQueueSelectorImpl.doSelect(KQueueSelectorImpl.java:121)
+        at java.base@25/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+        at java.base@25/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:147)
+        at io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:68)
+        at io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:887)
+        at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)
+        at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+        at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+        at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+
+"vert.x-eventloop-thread-1" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@25/sun.nio.ch.KQueue.poll(Native Method)
+        at java.base@25/sun.nio.ch.KQueueSelectorImpl.doSelect(KQueueSelectorImpl.java:121)
+        at java.base@25/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+        at java.base@25/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:147)
+        at io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:68)
+        at io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:887)
+        at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)
+        at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+        at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+        at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+
+"vert.x-acceptor-thread-0" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@25/sun.nio.ch.KQueue.poll(Native Method)
+        at java.base@25/sun.nio.ch.KQueueSelectorImpl.doSelect(KQueueSelectorImpl.java:121)
+        at java.base@25/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+        at java.base@25/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:147)
+        at io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:68)
+        at io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:887)
+        at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)
+        at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+        at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+        at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+
+"vert.x-eventloop-thread-2" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@25/sun.nio.ch.KQueue.poll(Native Method)
+        at java.base@25/sun.nio.ch.KQueueSelectorImpl.doSelect(KQueueSelectorImpl.java:121)
+        at java.base@25/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+        at java.base@25/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:147)
+        at io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:68)
+        at io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:887)
+        at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)
+        at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+        at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+        at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+        at java.base@25/java.lang.Thread.runWith(Thread.java:1487)
+        at java.base@25/java.lang.Thread.run(Thread.java:1474)
+
+
+

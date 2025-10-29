@@ -1,0 +1,71 @@
+@startuml
+skinparam packageStyle rectangle
+hide methods
+hide stereotypes
+
+package "org.medical" {
+  package resource {
+    [DoctorResource]
+    [PatientResource]
+    [MedicalRecordResource]
+    [AuditLogResource]
+    [DevTokenResource]
+  }
+
+  package service {
+    [DoctorService]
+    [PatientService]
+    [MedicalRecordService]
+    [AuditService]
+  }
+
+  package model {
+    [Doctor]
+    [Patient]
+    [MedicalRecord]
+    [AuditLog]
+  }
+
+  package dto {
+    [RegisterDoctorDTO]
+    [LoginDoctorDTO]
+    [UpdateDoctorDTO]
+    [ChangePasswordDTO]
+    [RegisterPatientDTO]
+    [CreateMedicalRecordDTO]
+    [DoctorProfileDTO]
+    [PatientDTO]
+    [MedicalRecordDTO]
+    [DoctorMiniDTO]
+  }
+
+  package error {
+    [ApiException]
+    [ApiExceptionMapper]
+    [ValidationExceptionMapper]
+    [BadRequestExceptionMapper]
+    [NotFoundExceptionMapper]
+    [SecurityExceptionMappers]
+    [AuthzExceptionMappers]
+  }
+
+  package bootstrap {
+    [DevTestDataSeeder]
+  }
+}
+
+' Dependencies (high level)
+resource --> service : calls
+service  --> model   : persist/query
+resource ..> dto     : request/response
+service  ..> dto     : mapping
+resource ..> error   : throw ApiException
+service  ..> error   : throw ApiException
+bootstrap ..> model  : seed entities
+
+note right of AuditService
+Cross-cutting auditing (CREATE/READ/UPDATE/DELETE)
+used by domain services
+end note
+
+@enduml

@@ -1,0 +1,1022 @@
+{
+  "info": {
+    "name": "Medical App API",
+    "_postman_id": "4d9f9f9a-6f44-4e4d-bb6a-000000000001",
+    "description": "Postman collection to exercise all endpoints of the Medical App (Quarkus). Use the Login request first to obtain a JWT and populate {{token}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "Hello (public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/doctors/hello",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "hello"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register Doctor (public)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amka\": \"30303030303\",\n  \"firstName\": \"Αναστασία\",\n  \"lastName\": \"Στεργίου\",\n  \"email\": \"anastasia.stergiou@example.gr\",\n  \"password\": \"Asfaleia1!\",\n  \"confirmPassword\": \"Asfaleia1!\",\n  \"specialty\": \"Ρευματολογία\",\n  \"licenseNumber\": \"ΑΤΤ-33003\",\n  \"medicalAssociation\": \"Ιατρικός Σύλλογος Αθηνών\",\n  \"phone\": \"2109012345\",\n  \"officeStreet\": \"Λεωφόρος Κηφισίας 45\",\n  \"officeCity\": \"Αθήνα\",\n  \"officePostalCode\": \"11526\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/doctors/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Doctor (public -> sets {{token}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let json;",
+                  "try { json = pm.response.json(); } catch(e) { json = null }",
+                  "if (json && json.token) {",
+                  "  pm.collectionVariables.set('token', json.token);",
+                  "  pm.test('Token captured', function () { pm.expect(pm.collectionVariables.get('token')).to.be.a('string').and.not.empty; });",
+                  "} else {",
+                  "  pm.test('No token in response', function () { throw new Error('token not found in response'); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amka\": \"10101010101\",\n  \"password\": \"Asfaleia1!\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/doctors/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Me (profile)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/doctors/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Me",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Δημήτρης\",\n  \"lastName\": \"Οικονόμου\",\n  \"email\": \"d.oikonomou+update@example.gr\",\n  \"specialty\": \"Καρδιολογία\",\n  \"licenseNumber\": \"ΑΤΤ-10001\",\n  \"medicalAssociation\": \"Ιατρικός Σύλλογος Αθηνών\",\n  \"phone\": \"2106543210\",\n  \"officeStreet\": \"Λεωφόρος Συγγρού 210\",\n  \"officeCity\": \"Αθήνα\",\n  \"officePostalCode\": \"11745\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/doctors/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Asfaleia1!\",\n  \"newPassword\": \"NeoKwdikos1!\",\n  \"confirmPassword\": \"NeoKwdikos1!\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/doctors/me/password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "me",
+                "password"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login (seeded Doctor A)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let json;",
+                  "try { json = pm.response.json(); } catch(e) { json = null }",
+                  "if (json && json.token) {",
+                  "  pm.collectionVariables.set('token', json.token);",
+                  "  pm.test('Token captured (seeded A)', function () { pm.expect(pm.collectionVariables.get('token')).to.be.a('string').and.not.empty; });",
+                  "} else {",
+                  "  pm.test('No token in response', function () { throw new Error('token not found in response'); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amka\": \"{{docA_amka}}\",\n  \"password\": \"{{docA_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/doctors/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "List All",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/patients",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patients"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Patient (sets {{patientId}}, {{patientAmka}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let json;",
+                  "try { json = pm.response.json(); } catch(e) { json = null }",
+                  "if (json) {",
+                  "  if (json.id) pm.collectionVariables.set('patientId', json.id);",
+                  "  if (json.amka) pm.collectionVariables.set('patientAmka', json.amka);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amka\": \"{{patientAmka}}\",\n  \"firstName\": \"Μαγδαληνή\",\n  \"lastName\": \"Χατζηγεωργίου\",\n  \"dateOfBirth\": \"1989-04-23\",\n  \"phone\": \"6971234567\",\n  \"email\": \"magda.hatzigeorgiou@example.gr\",\n  \"afm\": \"987654321\",\n  \"idNumber\": \"ΑΔ456789\",\n  \"insuranceType\": \"public\",\n  \"addressStreet\": \"Θεμιστοκλέους 12\",\n  \"addressCity\": \"Πάτρα\",\n  \"addressPostalCode\": \"26221\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/patients",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patients"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Patient by Id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amka\": \"{{patientAmka}}\",\n  \"firstName\": \"Μαγδαληνή\",\n  \"lastName\": \"Χατζηγεωργίου\",\n  \"dateOfBirth\": \"1989-04-23\",\n  \"phone\": \"6979876543\",\n  \"email\": \"magda.hatzigeorgiou@example.gr\",\n  \"afm\": \"987654321\",\n  \"idNumber\": \"ΑΔ456789\",\n  \"insuranceType\": \"public\",\n  \"addressStreet\": \"Κορίνθου 98\",\n  \"addressCity\": \"Πάτρα\",\n  \"addressPostalCode\": \"26222\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/patients/{{patientId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Patient by Id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/patients/{{patientId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by AMKA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/patients/search?amka={{patientAmka}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patients",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "amka",
+                  "value": "{{patientAmka}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "My Patients",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/patients/mine",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patients",
+                "mine"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Any",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/patients/search-any?q=bob",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patients",
+                "search-any"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "bob"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Profile by AMKA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/patients/{{patientAmka}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientAmka}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Advanced",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/patients/search-adv?amka={{patientAmka}}&first=Alice&last=Demo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patients",
+                "search-adv"
+              ],
+              "query": [
+                {
+                  "key": "amka",
+                  "value": "{{patientAmka}}"
+                },
+                {
+                  "key": "first",
+                  "value": "Alice"
+                },
+                {
+                  "key": "last",
+                  "value": "Demo"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medical Records",
+      "item": [
+        {
+          "name": "Create Record (sets {{recordId}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let json;",
+                  "try { json = pm.response.json(); } catch(e) { json = null }",
+                  "if (json && json.id) pm.collectionVariables.set('recordId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2024-05-15\",\n  \"sickness\": \"Αρτηριακή υπέρταση\",\n  \"medication\": \"Λοσαρτάνη 50mg\",\n  \"exams\": \"Καμπύλη πίεσης 24ώρου\",\n  \"visitType\": \"Τακτικό ραντεβού\",\n  \"facility\": \"Ιδιωτικό Ιατρείο Συγγρού\",\n  \"doctorSpecialty\": \"Καρδιολογία\",\n  \"symptoms\": \"Πονοκέφαλος, ζάλη\",\n  \"diagnosisCode\": \"I10\",\n  \"dosage\": \"1 δισκίο|30 ημέρες\",\n  \"followUpDate\": \"2024-06-15\",\n  \"notes\": \"Καθημερινή άσκηση και έλεγχος διατροφής\",\n  \"patientAmka\": \"{{patientAmka}}\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/medicalrecords",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "medicalrecords"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get By Patient AMKA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/medicalrecords/patient/{{patientAmka}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "medicalrecords",
+                "patient",
+                "{{patientAmka}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/medicalrecords/{{recordId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "medicalrecords",
+                "{{recordId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update By Id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2024-05-20\",\n  \"sickness\": \"Αρτηριακή υπέρταση (βελτίωση)\",\n  \"medication\": \"Λοσαρτάνη 25mg\",\n  \"exams\": \"Triplex καρδιάς\",\n  \"visitType\": \"Τακτικό ραντεβού\",\n  \"facility\": \"Ιδιωτικό Ιατρείο Συγγρού\",\n  \"doctorSpecialty\": \"Καρδιολογία\",\n  \"symptoms\": \"Ήπια ζάλη\",\n  \"diagnosisCode\": \"I10\",\n  \"dosage\": \"1/2 δισκίο|30 ημέρες\",\n  \"followUpDate\": \"2024-07-01\",\n  \"notes\": \"Συνέχιση αγωγής και επανέλεγχος\",\n  \"patientAmka\": \"{{patientAmka}}\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/medicalrecords/{{recordId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "medicalrecords",
+                "{{recordId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete By Id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/medicalrecords/{{recordId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "medicalrecords",
+                "{{recordId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit Logs",
+      "item": [
+        {
+          "name": "Search Logs (All)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/audit-logs?page=0&size=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/audit-logs?patientAmka={{patientAmka}}&action=READ",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "doctorId",
+                  "value": ""
+                },
+                {
+                  "key": "patientAmka",
+                  "value": ""
+                },
+                {
+                  "key": "recordId",
+                  "value": ""
+                },
+                {
+                  "key": "action",
+                  "value": "READ"
+                },
+                {
+                  "key": "from",
+                  "value": ""
+                },
+                {
+                  "key": "to",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Logs (Patient=50505050505)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/audit-logs?patientAmka=50505050505&size=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "patientAmka",
+                  "value": "50505050505"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export CSV",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/audit-logs/export?patientAmka={{patientAmka}}&action=READ",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "audit-logs",
+                "export"
+              ],
+              "query": [
+                {
+                  "key": "doctorId",
+                  "value": ""
+                },
+                {
+                  "key": "patientAmka",
+                  "value": "{{patientAmka}}"
+                },
+                {
+                  "key": "recordId",
+                  "value": ""
+                },
+                {
+                  "key": "action",
+                  "value": "READ"
+                },
+                {
+                  "key": "from",
+                  "value": ""
+                },
+                {
+                  "key": "to",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Errors (Examples)",
+      "description": "Standardized error responses. Use seeded login first where Authorization is required.",
+      "item": [
+        {
+          "name": "400 Bad Request: Register mismatched passwords",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amka\": \"31313131313\",\n  \"firstName\": \"Σοφία\",\n  \"lastName\": \"Παπαδάκη\",\n  \"email\": \"sofia.papadaki@example.gr\",\n  \"password\": \"Asfaleia1!\",\n  \"confirmPassword\": \"Διαφορετικός1!\",\n  \"specialty\": \"Καρδιολογία\",\n  \"licenseNumber\": \"ΑΤΤ-31313\",\n  \"medicalAssociation\": \"Ιατρικός Σύλλογος Αθηνών\",\n  \"phone\": \"2106007788\",\n  \"officeStreet\": \"Σταδίου 12\",\n  \"officeCity\": \"Αθήνα\",\n  \"officePostalCode\": \"10562\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/doctors/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "400 Validation: Register invalid email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amka\": \"41414141414\",\n  \"firstName\": \"Ιωάννης\",\n  \"lastName\": \"Βασιλείου\",\n  \"email\": \"invalid-email\",\n  \"password\": \"Asfaleia1!\",\n  \"confirmPassword\": \"Asfaleia1!\",\n  \"specialty\": \"Παθολογία\",\n  \"licenseNumber\": \"ΑΤΤ-41414\",\n  \"medicalAssociation\": \"Ιατρικός Σύλλογος Θεσσαλονίκης\",\n  \"phone\": \"2310456789\",\n  \"officeStreet\": \"Τσιμισκή 45\",\n  \"officeCity\": \"Θεσσαλονίκη\",\n  \"officePostalCode\": \"54622\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/doctors/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "401 Unauthorized: Login wrong password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amka\": \"{{docA_amka}}\",\n  \"password\": \"WRONG\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/doctors/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "404 Not Found: Patients search by AMKA (nonexistent)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/patients/search?amka={{nonexistentAmka}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "patients",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "amka",
+                  "value": "{{nonexistentAmka}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "409 Conflict: Update doctor email to existing",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Δημήτρης\",\n  \"lastName\": \"Οικονόμου\",\n  \"email\": \"{{conflictEmail}}\",\n  \"specialty\": \"Καρδιολογία\",\n  \"licenseNumber\": \"ΑΤΤ-10001\",\n  \"medicalAssociation\": \"Ιατρικός Σύλλογος Αθηνών\",\n  \"phone\": \"2106543210\",\n  \"officeStreet\": \"Λεωφόρος Συγγρού 210\",\n  \"officeCity\": \"Αθήνα\",\n  \"officePostalCode\": \"11745\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/doctors/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctors",
+                "me"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dev Tools",
+      "item": [
+        {
+          "name": "Dev: Get Audit Viewer Token (sets {{token}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let json;",
+                  "try { json = pm.response.json(); } catch(e) { json = null }",
+                  "if (json && json.token) { pm.collectionVariables.set('token', json.token); pm.test('audit token captured', function(){ pm.expect(pm.collectionVariables.get('token')).to.be.a('string').and.not.empty; }); }",
+                  "else { pm.test('no token', function(){ throw new Error('token not found'); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dev/audit-token",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dev",
+                "audit-token"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "patientId",
+      "value": ""
+    },
+    {
+      "key": "patientAmka",
+      "value": "90909090909"
+    },
+    {
+      "key": "recordId",
+      "value": ""
+    },
+    {
+      "key": "docA_amka",
+      "value": "10101010101"
+    },
+    {
+      "key": "docA_password",
+      "value": "Asfaleia1!"
+    },
+    {
+      "key": "nonexistentAmka",
+      "value": "00000000000"
+    },
+    {
+      "key": "conflictEmail",
+      "value": "e.karamitrou@example.gr"
+    }
+  ]
+}

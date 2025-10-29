@@ -1,0 +1,86 @@
+@startuml
+hide methods
+hide stereotypes
+skinparam class {
+  BackgroundColor<<T>> #FFF5F5
+  BorderColor #D9534F
+}
+
+class Doctor <<T>> {
+  +id: bigint [PK]
+  amka: varchar [UQ]
+  firstName: varchar
+  lastName: varchar
+  email: varchar [UQ]
+  passwordHash: varchar
+  specialty: varchar
+  licenseNumber: varchar
+  medicalAssociation: varchar
+  phone: varchar
+  officeStreet: varchar
+  officeCity: varchar
+  officePostalCode: varchar
+}
+
+class Patient <<T>> {
+  +id: bigint [PK]
+  amka: varchar [UQ]
+  firstName: varchar
+  lastName: varchar
+  dateOfBirth: date
+  phone: varchar
+  email: varchar
+  afm: varchar
+  idNumber: varchar
+  insuranceType: varchar
+  addressStreet: varchar
+  addressCity: varchar
+  addressPostalCode: varchar
+  createdAt: timestamp
+  updatedAt: timestamp
+  createdBy_id: bigint [FK -> Doctor.id]
+}
+
+class MedicalRecord <<T>> {
+  +id: bigint [PK]
+  date: date
+  sickness: varchar
+  medication: varchar
+  exams: varchar
+  visitType: varchar
+  facility: varchar
+  doctorSpecialty: varchar
+  symptoms: varchar(2000)
+  diagnosisCode: varchar
+  dosage: varchar
+  followUpDate: date
+  notes: varchar(4000)
+  createdAt: timestamp
+  updatedAt: timestamp
+  doctor_id: bigint [FK -> Doctor.id]
+  patient_id: bigint [FK -> Patient.id]
+}
+
+class AuditLog <<T>> {
+  +id: bigint [PK]
+  doctorId: bigint [idx]
+  patientAmka: varchar [idx]
+  recordId: bigint [idx]
+  action: varchar
+  at: timestamp
+}
+
+Doctor "1" -- "0..*" Patient : createdBy
+Doctor "1" -- "0..*" MedicalRecord : doctor
+Patient "1" -- "0..*" MedicalRecord : patient
+
+' Logical (no FK) relationships for auditing convenience
+Doctor "1" .. "0..*" AuditLog : by doctorId (logical)
+Patient "1" .. "0..*" AuditLog : by patientAmka (logical)
+MedicalRecord "1" .. "0..*" AuditLog : by recordId (logical)
+
+note bottom of AuditLog
+Denormalized log table (no FKs): stores doctorId, patientAmka,
+recordId, action, timestamp for GDPR/accountability and reporting.
+end note
+@enduml

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Επεξεργασία Ιατρικού Ιστορικού</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/dashboard.html">Medical App</a>
+      <div class="d-flex gap-2">
+        <a id="backToPatient" class="btn btn-outline-secondary btn-sm" href="#">Πίσω στον ασθενή</a>
+        <button id="logoutBtn" class="btn btn-outline-danger btn-sm">Αποσύνδεση</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Στοιχεία Ασθενή</h5>
+        <div class="kv-grid kv-read">
+          <div class="kv-field">
+            <div class="kv-label">AMKA</div>
+            <div class="kv-value"><span id="pAmka"></span></div>
+          </div>
+          <div class="kv-field">
+            <div class="kv-label">Ονοματεπώνυμο</div>
+            <div class="kv-value"><span id="pName"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Ιατρικό Περιστατικό</h5>
+        <form id="editForm" class="row g-3 form-kv form-md">
+          <!-- 1η γραμμή: Ημερομηνία, Διάγνωση, ICD-10 -->
+          <div class="col-md-3">
+            <label class="form-label">Ημερομηνία</label>
+            <input id="date" type="date" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Διάγνωση</label>
+            <input id="sickness" class="form-control to-upper" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">ICD-10</label>
+            <input id="diagnosisCode" class="form-control to-upper" />
+          </div>
+
+          <!-- 2η γραμμή: Συμπτώματα -->
+          <div class="col-12">
+            <label class="form-label">Συμπτώματα</label>
+            <input id="symptoms" class="form-control to-upper" />
+          </div>
+
+          <!-- 3η γραμμή: Εξετάσεις -->
+          <div class="col-12">
+            <label class="form-label">Εξετάσεις</label>
+            <input id="exams" class="form-control to-upper" />
+          </div>
+
+          <!-- 5η γραμμή: Αγωγή (πολλαπλές γραμμές: Φάρμακο – Δοσολογία – Διάρκεια) -->
+          <div class="col-12">
+            <div class="section-title">Αγωγή</div>
+            <div id="rxList" class="rx-list"></div>
+            <button id="addRxBtn" type="button" class="btn btn-outline-secondary btn-sm mt-2">+ Προσθήκη αγωγής</button>
+          </div>
+
+          <!-- 6η γραμμή: Τύπος Επίσκεψης, Δομή/Μονάδα (πάνω από Επανεξέταση) -->
+          <div class="col-md-6">
+            <label class="form-label">Τύπος Επίσκεψης</label>
+            <select id="visitType" class="form-select">
+              <option value=""></option>
+              <option>Τακτική Επίσκεψη</option>
+              <option>Επανεξέταση</option>
+              <option>Επείγον Περιστατικό</option>
+              <option>Προληπτικός Έλεγχος</option>
+              <option>Τηλεσυμβουλευτική / Εξ Αποστάσεως</option>
+              <option>Παραπομπή / Συμβουλευτική</option>
+              <option>Νοσηλεία / Εισαγωγή</option>
+              <option>Έκδοση Ιατρικής Βεβαίωσης / Συνταγογράφηση</option>
+              <option>Επανέλεγχος Εξετάσεων</option>
+              <option>Άλλο</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Δομή/Μονάδα</label>
+            <input id="facility" class="form-control to-upper" />
+          </div>
+
+          <!-- 7η γραμμή: Επανεξέταση -->
+          <div class="col-md-3">
+            <label class="form-label">Επανεξέταση</label>
+            <input id="followUpDate" type="date" class="form-control" />
+          </div>
+
+          <!-- 8η γραμμή: Σημειώσεις -->
+          <div class="col-12">
+            <label class="form-label">Σημειώσεις</label>
+            <textarea id="notes" class="form-control to-upper" rows="3"></textarea>
+          </div>
+
+          <div class="col-12 mt-2 section-divider">
+            <div class="kv-grid kv-read">
+              <div class="kv-field">
+                <div class="kv-label">Τελευταία ενημέρωση</div>
+                <div class="kv-value"><span id="recUpdated"></span></div>
+              </div>
+              <div class="kv-field">
+                <div class="kv-label">Καταχώρηση</div>
+                <div class="kv-value"><span id="recCreated"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 d-flex justify-content-between align-items-center">
+            <div>
+              <button id="saveBtn" class="btn btn-primary" type="submit">Αποθήκευση</button>
+              <span id="msg" class="ms-2 text-danger"></span>
+            </div>
+            <button id="deleteRecBtn" type="button" class="btn btn-outline-danger" style="display:none">Διαγραφή Εγγραφής</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="container py-4" id="doctorCard">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Στοιχεία Θεράποντος Ιατρού</h5>
+        <div class="kv-grid kv-read">
+          <div class="kv-field">
+            <div class="kv-label">Ονοματεπώνυμο</div>
+            <div class="kv-value"><span id="recDoctor"></span></div>
+          </div>
+          <div class="kv-field">
+            <div class="kv-label">Ειδικότητα</div>
+            <div class="kv-value"><span id="recDoctorSpec"></span></div>
+          </div>
+          <div class="kv-field span-3">
+            <div class="kv-label">Διεύθυνση Ιατρείου</div>
+            <div class="kv-value"><span id="recDoctorAddr"></span></div>
+          </div>
+          <div class="kv-field">
+            <div class="kv-label">Τηλέφωνο</div>
+            <div class="kv-value"><span id="recDoctorPhone"></span></div>
+          </div>
+          <div class="kv-field">
+            <div class="kv-label">Email</div>
+            <div class="kv-value"><span id="recDoctorEmail"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/uppercase.js"></script>
+  <script src="js/medicalrecord.js"></script>
+</body>
+</html>

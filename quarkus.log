@@ -1,0 +1,403 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< org.medical:medical-app >-----------------------
+[INFO] Building medical-app 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- quarkus:3.21.3:dev (default-cli) @ medical-app ---
+[INFO] Invoking resources:3.3.1:resources (default-resources) @ medical-app
+[INFO] Copying 26 resources from src/main/resources to target/classes
+[INFO] Invoking quarkus:3.21.3:generate-code (default) @ medical-app
+[INFO] Invoking compiler:3.14.0:compile (default-compile) @ medical-app
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] Invoking resources:3.3.1:testResources (default-testResources) @ medical-app
+[INFO] skip non existing resourceDirectory /Users/vasilis/medical-app/src/test/resources
+[INFO] Invoking quarkus:3.21.3:generate-code-tests (default) @ medical-app
+[INFO] Invoking compiler:3.14.0:testCompile (default-testCompile) @ medical-app
+[INFO] Nothing to compile - all classes are up to date.
+[WARNING] [io.quarkus.deployment.dev.DevModeCommandLineBuilder] Changed debug port to 51082 because of a port conflict
+Listening for transport dt_socket at address: 51082
+Press [e] to edit command line args (currently ''), [h] for more options>
+Tests paused
+Press [e] to edit command line args (currently ''), [r] to resume testing, [h] for more options>
+Press [e] to edit command line args (currently ''), [r] to resume testing, [o] Toggle test output, [h] for more options>
+__  ____  __  _____   ___  __ ____  ______ 
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
+2025-09-19 12:59:16,196 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.smallrye-jwt.auth-mechanism" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-19 12:59:16,196 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.jwt.token.header" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-19 12:59:16,196 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.jwt.token.prefix" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-19 12:59:16,803 INFO  [io.quarkus] (Quarkus Main Thread) medical-app 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.21.3) started in 2.381s. Listening on: http://localhost:8081
+2025-09-19 12:59:16,804 INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
+2025-09-19 12:59:16,804 INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, cdi, hibernate-orm, hibernate-orm-panache, hibernate-validator, jdbc-postgresql, narayana-jta, rest, rest-jackson, security, smallrye-context-propagation, smallrye-jwt, vertx]
+[INFO] Changes detected to [/Users/vasilis/medical-app/pom.xml], restarting dev mode
+2025-09-20 14:13:17,493 INFO  [io.quarkus] (Quarkus Main Thread) medical-app stopped in 0.074s
+Press [e] to edit command line args (currently ''), [h] for more options>
+[INFO] Invoking resources:3.3.1:resources (default-resources) @ medical-app
+[INFO] Copying 26 resources from src/main/resources to target/classes
+[INFO] Invoking quarkus:3.21.3:generate-code (default) @ medical-app
+[INFO] Invoking compiler:3.14.0:compile (default-compile) @ medical-app
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] Invoking resources:3.3.1:testResources (default-testResources) @ medical-app
+[INFO] skip non existing resourceDirectory /Users/vasilis/medical-app/src/test/resources
+[INFO] Invoking quarkus:3.21.3:generate-code-tests (default) @ medical-app
+[INFO] Invoking compiler:3.14.0:testCompile (default-testCompile) @ medical-app
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+Listening for transport dt_socket at address: 51082
+Press [e] to edit command line args (currently ''), [h] for more options>
+Tests paused
+Press [e] to edit command line args (currently ''), [r] to resume testing, [h] for more options>
+Press [e] to edit command line args (currently ''), [r] to resume testing, [o] Toggle test output, [h] for more options>
+__  ____  __  _____   ___  __ ____  ______ 
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
+2025-09-20 14:13:26,586 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.smallrye-jwt.auth-mechanism" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 14:13:26,586 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.jwt.token.header" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 14:13:26,586 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.jwt.token.prefix" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 14:13:27,215 ERROR [io.qua.run.Application] (Quarkus Main Thread) Port 8080 seems to be in use by another process. Quarkus may already be running or the port is used by another application.
+2025-09-20 14:13:27,216 WARN  [io.qua.run.Application] (Quarkus Main Thread) Use 'netstat -anv | grep 8080' to identify the process occupying the port.
+2025-09-20 14:13:27,217 WARN  [io.qua.run.Application] (Quarkus Main Thread) You can try to kill it with 'kill -9 <pid>'.
+Press [space] to restart, [e] to edit command line args (currently ''), [r] to resume testing, [o] Toggle test output, [h] for more options>
+2025-09-20 14:13:27,232 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.smallrye-jwt.auth-mechanism" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 14:13:27,232 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.smallrye-jwt.auth-mechanism" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 14:13:27,233 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.jwt.token.header" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 14:13:27,233 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.jwt.token.header" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 14:13:27,233 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.jwt.token.prefix" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 14:13:27,233 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.jwt.token.prefix" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+[INFO] Changes detected to [/Users/vasilis/medical-app/pom.xml], restarting dev mode
+[INFO] Invoking resources:3.3.1:resources (default-resources) @ medical-app
+[INFO] Copying 26 resources from src/main/resources to target/classes
+[INFO] Invoking quarkus:3.21.3:generate-code (default) @ medical-app
+[INFO] Invoking compiler:3.14.0:compile (default-compile) @ medical-app
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] Invoking resources:3.3.1:testResources (default-testResources) @ medical-app
+[INFO] skip non existing resourceDirectory /Users/vasilis/medical-app/src/test/resources
+[INFO] Invoking quarkus:3.21.3:generate-code-tests (default) @ medical-app
+[INFO] Invoking compiler:3.14.0:testCompile (default-testCompile) @ medical-app
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/vasilis/medical-app/src/test/java/org/medical/service/AuditServiceTest.java:[4,32] package io.quarkus.test.security does not exist
+[ERROR] /Users/vasilis/medical-app/src/test/java/org/medical/service/AuditServiceTest.java:[21,6] cannot find symbol
+  symbol:   class TestSecurity
+  location: class org.medical.service.AuditServiceTest
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[ERROR] Test compile failed, you will need to fix your tests before you can use continuous testing
+org.apache.maven.plugin.MojoExecutionException: Unable to execute mojo
+    at org.twdata.maven.mojoexecutor.MojoExecutor.executeMojo (MojoExecutor.java:122)
+    at io.quarkus.maven.DevMojo.executeGoal (DevMojo.java:825)
+    at io.quarkus.maven.DevMojo.handleAutoCompile (DevMojo.java:778)
+    at io.quarkus.maven.DevMojo.execute (DevMojo.java:577)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/vasilis/medical-app/src/test/java/org/medical/service/AuditServiceTest.java:[4,32] package io.quarkus.test.security does not exist
+[ERROR] /Users/vasilis/medical-app/src/test/java/org/medical/service/AuditServiceTest.java:[21,6] cannot find symbol
+  symbol:   class TestSecurity
+  location: class org.medical.service.AuditServiceTest
+[ERROR] /Users/vasilis/medical-app/src/test/java/org/medical/error/TestErrorResource.java:[15,15] cannot access org.medical.error.ApiException
+  bad class file: /Users/vasilis/medical-app/target/classes/org/medical/error/ApiException.class
+    unable to access file: java.nio.file.NoSuchFileException: /Users/vasilis/medical-app/target/classes/org/medical/error/ApiException.class
+    Please remove or make sure it appears in the correct subdirectory of the classpath.
+[INFO] 3 errors 
+[INFO] -------------------------------------------------------------
+[ERROR] Test compile failed, you will need to fix your tests before you can use continuous testing
+org.apache.maven.plugin.MojoExecutionException: Unable to execute mojo
+    at org.twdata.maven.mojoexecutor.MojoExecutor.executeMojo (MojoExecutor.java:122)
+    at io.quarkus.maven.DevMojo.executeGoal (DevMojo.java:825)
+    at io.quarkus.maven.DevMojo.handleAutoCompile (DevMojo.java:778)
+    at io.quarkus.maven.DevMojo.execute (DevMojo.java:577)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (DirectMethodHandleAccessor.java:103)
+    at java.lang.reflect.Method.invoke (Method.java:580)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (DirectMethodHandleAccessor.java:103)
+    at java.lang.reflect.Method.invoke (Method.java:580)
+    at org.apache.maven.wrapper.BootstrapMainStarter.start (BootstrapMainStarter.java:52)
+    at org.apache.maven.wrapper.WrapperExecutor.execute (WrapperExecutor.java:161)
+    at org.apache.maven.wrapper.MavenWrapperMain.main (MavenWrapperMain.java:73)
+Caused by: org.apache.maven.plugin.compiler.CompilationFailureException: Compilation failure
+    at org.apache.maven.plugin.compiler.AbstractCompilerMojo.execute (AbstractCompilerMojo.java:1309)
+    at org.apache.maven.plugin.compiler.TestCompilerMojo.execute (TestCompilerMojo.java:208)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.twdata.maven.mojoexecutor.MojoExecutor.executeMojo (MojoExecutor.java:120)
+    at io.quarkus.maven.DevMojo.executeGoal (DevMojo.java:825)
+    at io.quarkus.maven.DevMojo.handleAutoCompile (DevMojo.java:778)
+    at io.quarkus.maven.DevMojo.execute (DevMojo.java:577)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.Listening for transport dt_socket at address: 51082
+Press [e] to edit command line args (currently ''), [h] for more options>
+Tests paused
+Press [e] to edit command line args (currently ''), [r] to resume testing, [h] for more options>
+Press [e] to edit command line args (currently ''), [r] to resume testing, [o] Toggle test output, [h] for more options>
+__  ____  __  _____   ___  __ ____  ______ 
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
+2025-09-20 20:42:10,903 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.smallrye-jwt.auth-mechanism" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 20:42:10,903 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.jwt.token.header" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 20:42:10,903 WARN  [io.qua.config] (Quarkus Main Thread) Unrecognized configuration key "quarkus.jwt.token.prefix" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+[Hibernate] 
+    select
+        d1_0.id,
+        d1_0.amka,
+        d1_0.email,
+        d1_0.firstName,
+        d1_0.lastName,
+        d1_0.licenseNumber,
+        d1_0.medicalAssociation,
+        d1_0.officeCity,
+        d1_0.officePostalCode,
+        d1_0.officeStreet,
+        d1_0.passwordHash,
+        d1_0.phone,
+        d1_0.specialty 
+    from
+        Doctor d1_0 
+    where
+        d1_0.amka=? 
+    fetch
+        first ? rows only
+[Hibernate] 
+    select
+        d1_0.id,
+        d1_0.amka,
+        d1_0.email,
+        d1_0.firstName,
+        d1_0.lastName,
+        d1_0.licenseNumber,
+        d1_0.medicalAssociation,
+        d1_0.officeCity,
+        d1_0.officePostalCode,
+        d1_0.officeStreet,
+        d1_0.passwordHash,
+        d1_0.phone,
+        d1_0.specialty 
+    from
+        Doctor d1_0 
+    where
+        d1_0.amka=? 
+    fetch
+        first ? rows only
+[Hibernate] 
+    select
+        p1_0.id,
+        p1_0.addressCity,
+        p1_0.addressPostalCode,
+        p1_0.addressStreet,
+        p1_0.afm,
+        p1_0.amka,
+        p1_0.createdAt,
+        p1_0.createdBy_id,
+        p1_0.dateOfBirth,
+        p1_0.email,
+        p1_0.firstName,
+        p1_0.idNumber,
+        p1_0.insuranceType,
+        p1_0.lastName,
+        p1_0.phone,
+        p1_0.updatedAt 
+    from
+        Patient p1_0 
+    where
+        p1_0.amka=? 
+    fetch
+        first ? rows only
+[Hibernate] 
+    select
+        count(*) 
+    from
+        MedicalRecord mr1_0 
+    join
+        Patient p1_0 
+            on p1_0.id=mr1_0.patient_id 
+    join
+        Doctor d1_0 
+            on d1_0.id=mr1_0.doctor_id 
+    where
+        p1_0.amka=? 
+        and d1_0.amka=?
+2025-09-20 20:42:12,115 ERROR [io.qua.run.Application] (Quarkus Main Thread) Port 8080 seems to be in use by another process. Quarkus may already be running or the port is used by another application.
+2025-09-20 20:42:12,119 WARN  [io.qua.run.Application] (Quarkus Main Thread) Use 'netstat -anv | grep 8080' to identify the process occupying the port.
+2025-09-20 20:42:12,119 WARN  [io.qua.run.Application] (Quarkus Main Thread) You can try to kill it with 'kill -9 <pid>'.
+Press [space] to restart, [e] to edit command line args (currently ''), [r] to resume testing, [o] Toggle test output, [h] for more options>
+2025-09-20 20:42:12,132 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.smallrye-jwt.auth-mechanism" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 20:42:12,132 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.smallrye-jwt.auth-mechanism" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 20:42:12,133 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.jwt.token.header" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 20:42:12,133 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.jwt.token.header" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 20:42:12,133 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.jwt.token.prefix" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+2025-09-20 20:42:12,133 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.jwt.token.prefix" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+[INFO] Changes detected to [/Users/vasilis/medical-app/pom.xml], restarting dev mode
+[INFO] Invoking resources:3.3.1:resources (default-resources) @ medical-app
+[INFO] Copying 26 resources from src/main/resources to target/classes
+[INFO] Invoking quarkus:3.21.3:generate-code (default) @ medical-app
+[INFO] Invoking compiler:3.14.0:compile (default-compile) @ medical-app
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] Invoking resources:3.3.1:testResources (default-testResources) @ medical-app
+[INFO] skip non existing resourceDirectory /Users/vasilis/medical-app/src/test/resources
+[INFO] Invoking quarkus:3.21.3:generate-code-tests (default) @ medical-app
+[INFO] Invoking compiler:3.14.0:testCompile (default-testCompile) @ medical-app
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/vasilis/medical-app/src/test/java/org/medical/service/AuditServiceTest.java:[4,32] package io.quarkus.test.security does not exist
+[ERROR] /Users/vasilis/medical-app/src/test/java/org/medical/service/AuditServiceTest.java:[21,6] cannot find symbol
+  symbol:   class TestSecurity
+  location: class org.medical.service.AuditServiceTest
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[ERROR] Test compile failed, you will need to fix your tests before you can use continuous testing
+org.apache.maven.plugin.MojoExecutionException: Unable to execute mojo
+    at org.twdata.maven.mojoexecutor.MojoExecutor.executeMojo (MojoExecutor.java:122)
+    at io.quarkus.maven.DevMojo.executeGoal (DevMojo.java:825)
+    at io.quarkus.maven.DevMojo.handleAutoCompile (DevMojo.java:778)
+    at io.quarkus.maven.DevMojo.execute (DevMojo.java:577)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/vasilis/medical-app/src/test/java/org/medical/service/AuditServiceTest.java:[4,32] package io.quarkus.test.security does not exist
+[ERROR] /Users/vasilis/medical-app/src/test/java/org/medical/service/AuditServiceTest.java:[21,6] cannot find symbol
+  symbol:   class TestSecurity
+  location: class org.medical.service.AuditServiceTest
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[ERROR] Test compile failed, you will need to fix your tests before you can use continuous testing
+org.apache.maven.plugin.MojoExecutionException: Unable to execute mojo
+    at org.twdata.maven.mojoexecutor.MojoExecutor.executeMojo (MojoExecutor.java:122)
+    at io.quarkus.maven.DevMojo.executeGoal (DevMojo.java:825)
+    at io.quarkus.maven.DevMojo.handleAutoCompile (DevMojo.java:778)
+    at io.quarkus.maven.DevMojo.execute (DevMojo.java:577)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (DirectMethodHandleAccessor.java:103)
+    at java.lang.reflect.Method.invoke (Method.java:580)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (DirectMethodHandleAccessor.java:103)
+    at java.lang.reflect.Method.invoke (Method.java:580)
+    at org.apache.maven.wrapper.BootstrapMainStarter.start (BootstrapMainStarter.java:52)
+    at org.apache.maven.wrapper.WrapperExecutor.execute (WrapperExecutor.java:161)
+    at org.apache.maven.wrapper.MavenWrapperMain.main (MavenWrapperMain.java:73)
+Caused by: org.apache.maven.plugin.compiler.CompilationFailureException: Compilation failure
+    at org.apache.maven.plugin.compiler.AbstractCompilerMojo.execute (AbstractCompilerMojo.java:1309)
+    at org.apache.maven.plugin.compiler.TestCompilerMojo.execute (TestCompilerMojo.java:208)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.twdata.maven.mojoexecutor.MojoExecutor.executeMojo (MojoExecutor.java:120)
+    at io.quarkus.maven.DevMojo.executeGoal (DevMojo.java:825)
+    at io.quarkus.maven.DevMojo.handleAutoCompile (DevMojo.java:778)
+    at io.quarkus.maven.DevMojo.execute (DevMojo.java:577)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.Error: Invalid or corrupt jarfile /Users/vasilis/medical-app/target/medical-app-dev.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1 d 09:02 h
+[INFO] Finished at: 2025-09-20T22:01:51+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal io.quarkus.platform:quarkus-maven-plugin:3.21.3:dev (default-cli) on project medical-app: Failed to run: Dev mode process did not complete successfully -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+MethodHandleAccessor.java:103)
+    at java.lang.reflect.Method.invoke (Method.java:580)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (DirectMethodHandleAccessor.java:103)
+    at java.lang.reflect.Method.invoke (Method.java:580)
+    at org.apache.maven.wrapper.BootstrapMainStarter.start (BootstrapMainStarter.java:52)
+    at org.apache.maven.wrapper.WrapperExecutor.execute (WrapperExecutor.java:161)
+    at org.apache.maven.wrapper.MavenWrapperMain.main (MavenWrapperMain.java:73)
+Listening for transport dt_socket at address: 51076
+Error: An unexpected error occurred while trying to open file /Users/vasilis/medical-app/target/medical-app-dev.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1 d 09:03 h
+[INFO] Finished at: 2025-09-20T22:01:51+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal io.quarkus.platform:quarkus-maven-plugin:3.21.3:dev (default-cli) on project medical-app: Failed to run: Dev mode process did not complete successfully -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
